@@ -1,0 +1,10 @@
+{
+	"servers": {
+		"k8s-mcp-server": {
+			"type": "stdio",
+			"command": "${workspaceFolder}/code/04/bin/k8s-mcp-server",
+			"args": []
+		}
+	},
+	"inputs": []
+}

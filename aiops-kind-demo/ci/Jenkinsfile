@@ -1,0 +1,43 @@
+pipeline {
+  agent any
+
+  environment {
+    AWS_REGION = 'ap-southeast-1'
+    IMAGE_REPO = 'local/log-stream-service'
+    IMAGE_TAG = 'latest'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
+    stage('Build & Push') {
+      steps {
+        dir('aiops-kind-demo/apps/log-service') {
+          sh '''
+            docker build -t $IMAGE_REPO:$IMAGE_TAG .
+          '''
+        }
+      }
+    }
+
+    stage('Security Scan') {
+      steps {
+        sh '''
+          trivy image --exit-code 0 --severity LOW,MEDIUM $IMAGE_REPO:$IMAGE_TAG
+          trivy image --exit-code 1 --severity HIGH,CRITICAL $IMAGE_REPO:$IMAGE_TAG
+        '''
+      }
+    }
+
+    stage('Deploy to Kind') {
+      steps {
+        sh '''
+          kind load docker-image $IMAGE_REPO:$IMAGE_TAG
+          kubectl apply -f aiops-kind-demo/k8s/log-service.yaml
+        '''
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "datasource": "Prometheus",
+        "enable": true,
+        "iconColor": "rgba(255, 255, 255, 0.7)",
+        "name": "Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "P95 Latency",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{service=\"log-service\"}[5m])) by (le))",
+          "legendFormat": "latency"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Request Volume",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{service=\"log-service\"}[5m]))",
+          "legendFormat": "rps"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "type": "stat",
+      "title": "Error Rate",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{service=\"log-service\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{service=\"log-service\"}[5m]))",
+          "legendFormat": "error"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 }
+    }
+  ],
+  "title": "Log Service Overview",
+  "version": 1,
+  "schemaVersion": 38
+}

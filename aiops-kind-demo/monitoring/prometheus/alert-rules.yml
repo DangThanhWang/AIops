@@ -1,0 +1,19 @@
+groups:
+  - name: log-service.rules
+    rules:
+      - alert: LogServiceHighLatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{service="log-service"}[5m])) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Log service P95 latency too high"
+          description: "Latency has exceeded 500ms over the last 5 minutes."
+      - alert: LogServiceInstanceDown
+        expr: up{service="log-service"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Log service instance unreachable"
+          description: "All targets scraped as part of job log-service are down."

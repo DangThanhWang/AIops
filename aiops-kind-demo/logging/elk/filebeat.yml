@@ -1,0 +1,9 @@
+filebeat.inputs:
+  - type: filestream
+    id: log-service
+    enabled: true
+    paths:
+      - /var/log/log-service/*.log
+
+output.logstash:
+  hosts: ["localhost:5044"]

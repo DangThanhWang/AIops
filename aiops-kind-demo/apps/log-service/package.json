@@ -1,0 +1,27 @@
+{
+  "name": "log-stream-service",
+  "version": "0.1.0",
+  "description": "Sample Node.js microservice that emits structured logs for the AIOps demo.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "NODE_ENV=production node src/index.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "axios": "^1.7.4",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.7",
+    "pino": "^9.3.1",
+    "pino-pretty": "^11.2.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.10.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-n": "^17.10.3",
+    "eslint-plugin-promise": "^6.6.0"
+  }
+}
